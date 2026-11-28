@@ -113,7 +113,7 @@
                 <div class="wrap">
                     <h2>Related services</h2>
                     <div class="rel">
-                        @foreach ($related_posts as $service)
+                        @foreach ($related_posts->take(3) as $service)
                              <a href="{{ geturl($service->uri) }}">
                             <h3>{{ $service->post_title }}</h3>
                             <p>{{ $service->icon }}</p>

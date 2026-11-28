@@ -38,8 +38,14 @@
                             Request::segment(2) == 'contact' ||
                             Request::segment(2) == 'career' ||
                             Request::segment(2) == 'mission' ||
+                            Request::segment(2) == 'services' ||
+                            Request::segment(2) == 'why-nepreva' ||
+                            Request::segment(2) == 'insights' ||
+                            Request::segment(2) == 'career' ||
+                            Request::segment(2) == 'build-your-delivery-team' ||
                             Request::segment(2) == 'frontpage' ||
-                            Request::segment(3) == 'frontpage' ||
+                            Request::segment(2) == 'frontpage' ||
+                            in_array(Request::segment(3), ['6','8','9']) ||
                             Request::segment(2) == 'posttype')
                         <a class="accordion-toggle menu-open" href="avoid:javascript;">
                         @else
@@ -232,7 +238,7 @@
             @endif
 
             <li class="">
-                @if (Request::segment(2) == 'contact_us' || Request::segment(2) == 'build-your-delivery-team')
+                @if (Request::segment(2) == 'contact_us' || Request::segment(2) == 'delivery-team-requests')
                     <a class="accordion-toggle menu-open">
                     @else
                         <a class="accordion-toggle">
@@ -254,7 +260,7 @@
                             Request for Proposal
                         </a>
                     </li>
-                    <li class="{{ Request::segment(2) == 'build-your-delivery-team' ? 'active' : '' }}">
+                    <li class="{{ Request::segment(2) == 'delivery-team-requests' ? 'active' : '' }}">
                         <a href="{{ url('inquiry/delivery-team-requests') }}">
                             <span class="fa fa fa-arrows-h"></span>
                             Build Your Delivery Team

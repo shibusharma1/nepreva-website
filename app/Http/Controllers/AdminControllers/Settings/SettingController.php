@@ -53,6 +53,11 @@ class SettingController extends Controller
         $data->cta_title = $request->cta_title;
         $data->cta_brief = $request->cta_brief;
         $data->cta_contents = $request->cta_contents;
+        $data->professional_heritage = $request->professional_heritage;
+        $data->group_professionals = $request->group_professionals;
+        $data->chartered_accountants = $request->chartered_accountants;
+        $data->active_markets = $request->active_markets;
+        $data->active_countries = $request->active_countries;
         if ($data->save()) {
             return redirect()->back()->with('message', 'Update Sucessfully.');
         }

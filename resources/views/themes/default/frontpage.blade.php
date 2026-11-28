@@ -5,10 +5,8 @@
     $page_desc = 'Chartered Accountant-led accounting, audit support and finance delivery for international firms and businesses. Dedicated teams, partner governance, delivered from Nepal.';
     $show_mcta = true;
     @endphp
-
     <main id="main">
         <span id="top"></span>
-
         <!-- HERO -->
         <section class="hero">
             <svg class="hero-mark" aria-hidden="true" viewBox="0 0 321 295">
@@ -16,7 +14,7 @@
             </svg>
             <div class="wrap hero-grid">
                 <div>
-                    <p class="status"><i></i>Delivering today in the UK, Canada and Mauritius</p>
+                    <p class="status"><i></i>Delivering today in the {{ $setting->active_countries  }}</p>
                     <h1>Your global finance &amp; accounting delivery partner</h1>
                     <p class="tag">Extend your capacity. Accelerate your growth.</p>
                     <p class="lead">Chartered Accountant-led accounting, audit support and finance delivery for
@@ -67,10 +65,10 @@
             <!-- CONFIRM all four figures before launch -->
             <div class="wrap">
                 <ul>
-                    <li><strong>25+</strong><span>years of professional heritage</span></li>
-                    <li><strong>130+</strong><span>professionals across the group</span></li>
-                    <li><strong>35+</strong><span>Chartered Accountants</span></li>
-                    <li><strong>3</strong><span>active markets: UK, Canada and Mauritius</span></li>
+                    <li><strong>{{ $setting->professional_heritage  }}</strong><span>years of professional heritage</span></li>
+                    <li><strong>{{ $setting->group_professionals   }}</strong><span>professionals across the group</span></li>
+                    <li><strong>{{ $setting->chartered_accountants   }}</strong><span>Chartered Accountants</span></li>
+                    <li><strong>{{ $setting->active_markets   }}</strong><span>active markets: {{ $setting->active_countries  }}</span></li>
                 </ul>
             </div>
         </section>
@@ -595,74 +593,6 @@
         </section>
 
         <!-- FINAL CTA -->
-        <section class="final sec" id="start">
-            <svg class="mk" aria-hidden="true" viewBox="0 0 321 295"
-                style="--mk-frame:#fff;--mk-green:#fff;--mk-blue:#fff">
-                <use href="#mark" />
-            </svg>
-            <div class="wrap in">
-                <div>
-                    <h2>Ready to extend your team?</h2>
-                    <p class="lead">Whether you need additional capacity for a peak season, a dedicated team or a
-                        long-term finance delivery partner, let’s design the right model around your business.</p>
-                    <ul class="assure">
-                        <li><svg class="ico">
-                                <use href="#i-check" />
-                            </svg>A member of the Nepreva team replies within one business day</li>
-                        <li><svg class="ico">
-                                <use href="#i-check" />
-                            </svg>We scope a realistic team, timeline and model before your first call</li>
-                        <li><svg class="ico">
-                                <use href="#i-check" />
-                            </svg>You can start with a pilot</li>
-                    </ul>
-                </div>
-                <div class="formcard">
-                    <h3>Build your delivery team</h3>
-                    <p class="small">Tell us a little about your business and current finance function.</p>
-                    <form id="pform" novalidate>
-                        <div class="fg">
-                            <div><label for="f-name">Full name</label><input id="f-name" autocomplete="name"
-                                    required></div>
-                            <div><label for="f-email">Work email</label><input id="f-email" type="email"
-                                    autocomplete="email" required></div>
-                            <div><label for="f-co">Company</label><input id="f-co" autocomplete="organization">
-                            </div>
-                            <div><label for="f-cty">Country</label><input id="f-cty" autocomplete="country-name">
-                            </div>
-                            <div><label for="f-svc">Service required</label>
-                                <select id="f-svc">
-                                    <option>Not sure yet</option>
-                                    <option>Accounting &amp; Bookkeeping</option>
-                                    <option>Financial Reporting</option>
-                                    <option>Audit &amp; Assurance Support</option>
-                                    <option>Tax &amp; Compliance Support</option>
-                                    <option>Payroll</option>
-                                    <option>Finance Operations</option>
-                                    <option>FP&amp;A &amp; Financial Modelling</option>
-                                    <option>Virtual CFO</option>
-                                    <option>Employer of Record (EOR)</option>
-                                </select>
-                            </div>
-                            <div><label for="f-mod">Preferred engagement model</label>
-                                <select id="f-mod">
-                                    <option>Not sure yet</option>
-                                    <option>Dedicated Team</option>
-                                    <option>Managed Service</option>
-                                    <option>Project Support</option>
-                                    <option>Peak-Season Capacity</option>
-                                    <option>Hybrid Delivery</option>
-                                </select>
-                            </div>
-                            <div class="full"><label for="f-msg">What are you trying to solve?</label>
-                                <textarea id="f-msg"></textarea>
-                            </div>
-                        </div>
-                        <button class="btn btn-lime" type="submit">Request a proposal</button>
-                        <p class="fmsg" id="fmsg" role="status"></p>
-                    </form>
-                </div>
-            </div>
-        </section>
+      @include('themes.default.common.cta-build-your-delivery-team')
     </main>
 @endsection

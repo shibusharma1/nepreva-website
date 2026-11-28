@@ -4,7 +4,7 @@
  * Generates advanced metadata, Open Graph, Twitter Cards, Geo tags, and Schema.org JSON-LD structured data.
  */
 
-$site_url = 'https://nepreva.com';
+$site_url = config('app.url');
 $current_script = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 
 // Canonical URL determination

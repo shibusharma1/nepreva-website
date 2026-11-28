@@ -64,43 +64,19 @@
                     <div class="head-split">
                         <h2>Services most businesses use</h2><span></span>
                     </div>
-                    <div class="rel r3x2"><a href="accounting-bookkeeping.php">
-                            <h3>Accounting &amp; Bookkeeping</h3>
-                            <p>Reliable capacity and a faster close, every month.</p><span class="tlink">View service <svg
-                                    class="ico">
-                                    <use href="#i-arrow" />
-                                </svg></span>
-                        </a><a href="financial-reporting.php">
-                            <h3>Financial Reporting</h3>
-                            <p>Better reporting without adding permanent headcount.</p><span class="tlink">View service
-                                <svg class="ico">
-                                    <use href="#i-arrow" />
-                                </svg></span>
-                        </a><a href="finance-operations.php">
-                            <h3>Finance Operations</h3>
-                            <p>Scalable operating capacity for day-to-day finance.</p><span class="tlink">View service <svg
-                                    class="ico">
-                                    <use href="#i-arrow" />
-                                </svg></span>
-                        </a><a href="fpa-financial-modelling.php">
-                            <h3>FP&amp;A &amp; Financial Modelling</h3>
-                            <p>Delivery that moves beyond bookkeeping into decision support.</p><span class="tlink">View
-                                service <svg class="ico">
-                                    <use href="#i-arrow" />
-                                </svg></span>
-                        </a><a href="virtual-cfo.php">
-                            <h3>Virtual CFO</h3>
-                            <p>Senior finance capability without a full-time fixed cost.</p><span class="tlink">View
-                                service <svg class="ico">
-                                    <use href="#i-arrow" />
-                                </svg></span>
-                        </a><a href="payroll.php">
-                            <h3>Payroll</h3>
-                            <p>Accurate, on-time payroll at any team size.</p><span class="tlink">View service <svg
-                                    class="ico">
-                                    <use href="#i-arrow" />
-                                </svg></span>
-                        </a></div>
+                    <div class="rel r3x2">
+                        @foreach ($related_posts as $service)
+                            <a href="{{ geturl($service->uri) }}">
+                                <h3>{{ $service->post_title }}</h3>
+                                <p>{{ $service->icon }}</p>
+                                <span class="tlink">View service
+                                    <svg class="ico">
+                                        <use href="#i-arrow" />
+                                    </svg>
+                                </span>
+                            </a>
+                        @endforeach
+                    </div>
                 </div>
             </section>
 

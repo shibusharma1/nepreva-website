@@ -28,5 +28,6 @@ class HeaderComposerProvider extends ServiceProvider
 
     public function composeMenu(){
           view()->composer('themes.default.common.header','App\Http\ViewComposers\HeaderComposer');
+          view()->composer('themes.default.*','App\Http\ViewComposers\HeaderComposer');
     }
 }

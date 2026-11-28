@@ -14,6 +14,7 @@ return [
     */
 
     'name' => env('APP_NAME', 'Laravel'),
+    'seo_indexing' => env('SEO_INDEXING', false),
 
     /*
     |--------------------------------------------------------------------------

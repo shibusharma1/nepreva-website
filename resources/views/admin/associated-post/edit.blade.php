@@ -28,15 +28,18 @@
               </div>
             </div>
           </div>
-          @if (Request::segment(3) == 'product')
+          @if (Request::segment(3) == 'home' && in_array($data->id,['223','224']))
             <div class="form-group">
-              <label for="title" class="col-lg-2 control-label">Brand Name</label>
+              <label for="title" class="col-lg-2 control-label">Sub Title</label>
               <div class="col-lg-8">
                 <div class="bs-component">
                   <input type="text" id="title" name="sub_title" class="form-control" value="{{$data->sub_title}}" />
                 </div>
               </div>
             </div>
+            @endif
+
+            @if (Request::segment(3) == 'products')
             <div class="form-group">
               <label for="composition" class="col-lg-2 control-label">Composition</label>
               <div class="col-lg-8">
@@ -47,7 +50,7 @@
               </div>
             </div>
           @endif
-        </div>
+        {{-- </div> --}}
 
         <div class="form-group">
           <label for="inputStandard" class="col-lg-2 control-label">Brief</label>

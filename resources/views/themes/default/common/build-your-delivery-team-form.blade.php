@@ -2,7 +2,7 @@
     <h3>{{ $build_your_delivery_team_data->meta_keyword }}</h3>
     <p class="small">{{ $build_your_delivery_team_data->meta_description }}</p>
     @php
-        $isDeliveryTeamPage = request()->is('page/build-your-delivery-team.html')
+        $isDeliveryTeamPage = request()->is('page/build-your-delivery-team.html');
     @endphp
     <form action="{{ route('build_your_delivery_team') }}" method="POST" class="pform" novalidate>
         @csrf
@@ -27,7 +27,7 @@
                     <input name="country" autocomplete="country-name">
                 </label>
             </div>
-            @if($isDeliveryTeamPage)
+            @if ($isDeliveryTeamPage)
                 <div>
                     <label>Your role
                         <input name="role" autocomplete="organization-title">
@@ -38,19 +38,13 @@
                 <label>Service required
                     <select name="svc">
                         <option>Not sure yet</option>
-                        <option>Accounting &amp; Bookkeeping</option>
-                        <option>Financial Reporting</option>
-                        <option>Audit &amp; Assurance Support</option>
-                        <option>Tax &amp; Compliance Support</option>
-                        <option>Payroll</option>
-                        <option>Finance Operations</option>
-                        <option>FP&amp;A &amp; Financial Modelling</option>
-                        <option>Virtual CFO</option>
-                        <option>Employer of Record (EOR)</option>
+                        @foreach ($services->skip(2) as $service)
+                            <option value="{{ $service->post_title }}">{{ $service->post_title }}</option>
+                        @endforeach
                     </select>
                 </label>
             </div>
-            @if($isDeliveryTeamPage)
+            @if ($isDeliveryTeamPage)
                 <div>
                     <label>Approximate volume <span class="opt">(optional)</span>
                         <input name="volume" placeholder="For example, clients or transactions per month">
@@ -81,17 +75,15 @@
                 <label>Preferred engagement model
                     <select name="model">
                         <option>Not sure yet</option>
-                        <option>Dedicated Team</option>
-                        <option>Managed Service</option>
-                        <option>Project Support</option>
-                        <option>Peak-Season Capacity</option>
-                        <option>Hybrid Delivery</option>
+                        @foreach ($engagementmodel as $model)
+                            <option value="{{ $model->post_title }}">{{ $model->post_title }}</option>
+                        @endforeach
                     </select>
                 </label>
             </div>
             <div class="full">
                 <label>
-                    @if($isDeliveryTeamPage)
+                    @if ($isDeliveryTeamPage)
                         Comments
                     @else
                         What are you trying to solve?

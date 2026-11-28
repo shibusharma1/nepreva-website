@@ -67,43 +67,19 @@
                     <div class="head-split">
                         <h2>Services most firms use</h2><span></span>
                     </div>
-                    <div class="rel r3x2"><a href="audit-assurance-support.php">
-                            <h3>Audit &amp; Assurance Support</h3>
-                            <p>More audit-support capacity and reduced turnaround pressure.</p><span class="tlink">View
-                                service <svg class="ico">
-                                    <use href="#i-arrow" />
-                                </svg></span>
-                        </a><a href="accounting-bookkeeping.php">
-                            <h3>Accounting &amp; Bookkeeping</h3>
-                            <p>Reliable capacity and a faster close, every month.</p><span class="tlink">View service <svg
-                                    class="ico">
-                                    <use href="#i-arrow" />
-                                </svg></span>
-                        </a><a href="tax-compliance-support.php">
-                            <h3>Tax &amp; Compliance Support</h3>
-                            <p>Additional technical capacity, always under your review.</p><span class="tlink">View service
+                    <div class="rel r3x2">
+                        @foreach ($related_posts as $service)
+                             <a href="{{ geturl($service->uri) }}">
+                            <h3>{{ $service->post_title }}</h3>
+                            <p>{{ $service->icon }}</p>
+                            <span class="tlink">View service
                                 <svg class="ico">
                                     <use href="#i-arrow" />
-                                </svg></span>
-                        </a><a href="financial-reporting.php">
-                            <h3>Financial Reporting</h3>
-                            <p>Better reporting without adding permanent headcount.</p><span class="tlink">View service
-                                <svg class="ico">
-                                    <use href="#i-arrow" />
-                                </svg></span>
-                        </a><a href="payroll.php">
-                            <h3>Payroll</h3>
-                            <p>Accurate, on-time payroll at any team size.</p><span class="tlink">View service <svg
-                                    class="ico">
-                                    <use href="#i-arrow" />
-                                </svg></span>
-                        </a><a href="employer-of-record.php">
-                            <h3>Employer of Record (EOR)</h3>
-                            <p>Employ talent in Nepal without setting up a local entity.</p><span class="tlink">View
-                                service <svg class="ico">
-                                    <use href="#i-arrow" />
-                                </svg></span>
-                        </a></div>
+                                </svg>
+                            </span>
+                        </a>
+                        @endforeach
+                    </div>
                 </div>
             </section>
 

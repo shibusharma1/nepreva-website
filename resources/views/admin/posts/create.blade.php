@@ -223,7 +223,7 @@
           </footer>
           <div class="clearfix"></div>
         </div>
-
+        @if(Request::segment(2)=='home')
         <div class="sid_ mb10">
           <label class="field select">
             <select id="template" name="template">
@@ -234,7 +234,7 @@
             <i class="arrow"></i>
           </label>
         </div>
-
+        @endif
         {{-- <div class="sid_ mb10">
           <label class="field select">
             <select id="template_child" name="template_child">

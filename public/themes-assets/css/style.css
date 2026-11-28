@@ -3273,6 +3273,18 @@ h2 {
         margin-top: 18px;
     }
 }
+.footer-credit {
+    display: inline-flex !important;
+    align-items: center;
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+    width: max-content;
+}
+
+.footer-credit a {
+    display: inline !important;
+    white-space: nowrap !important;
+}
 .mega.sm {
     left: -20px;
     right: auto;
