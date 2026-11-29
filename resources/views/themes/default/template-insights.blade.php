@@ -15,7 +15,7 @@
                         <h1>{{ $data->post_title }}</h1>
                         <p class="lead">{{ $data->post_excerpt }}</p>
                         <div class="chips">
-                            <span>{{ $data->parent->post_title ?? "Insights" }}</span><span>{{ $data->post_tags ?? '2 min read' }}</span><span>{{ $data->sub_title ?? 'By Nepreva' }}</span>
+                            <span>{{ $data->parent->post_title ?? 'Insights' }}</span><span>{{ $data->post_tags ?? '2 min read' }}</span><span>{{ $data->sub_title ?? 'By Nepreva' }}</span>
                         </div>
                     </div>
                 </div>
@@ -41,24 +41,24 @@
                     </article>
                 </div>
             </section>
+
             <section class="band sec">
                 <div class="wrap">
                     <h2 style="margin-bottom:26px">Keep reading</h2>
-                    <div class="acards" style="grid-template-columns:1fr 1fr"><a class="acard"
-                            href="outsourcing-vs-offshoring.php"><span class="cat">Outsourcing</span>
-                            <h3>Outsourcing vs offshoring: what’s the difference?</h3>
-                            <p>The two words are often used as if they meant the same thing. They don’t, and the difference
-                                matters when you choose a model.</p><span class="tlink">Read article <svg class="ico">
-                                    <use href="#i-arrow" />
-                                </svg></span>
-                        </a><a class="acard" href="what-makes-an-audit-support-partnership-work.php"><span
-                                class="cat">Audit support</span>
-                            <h3>What makes an audit support partnership work?</h3>
-                            <p>Seven things that separate a smooth audit support arrangement from a frustrating one, and a
-                                checklist to run before you begin.</p><span class="tlink">Read article <svg class="ico">
-                                    <use href="#i-arrow" />
-                                </svg></span>
-                        </a></div>
+                    <div class="acards" style="grid-template-columns:1fr 1fr">
+                        @foreach ($insights as $insight)
+                            <a class="acard" href="{{ geturl($insight->uri) }}">
+                                <span class="cat">{{ $insight->parent->post_title }}</span>
+                                <h3>{{ $insight->post_title }}</h3>
+                                <p>{{ strip_tags($insight->brief) }}</p>
+                                <span class="tlink">Read article
+                                    <svg class="ico">
+                                        <use href="#i-arrow" />
+                                    </svg>
+                                </span>
+                            </a>
+                        @endforeach
+                    </div>
                 </div>
             </section>
         </div>

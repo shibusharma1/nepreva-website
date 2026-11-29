@@ -10,7 +10,7 @@
                 <p class="lead" style="margin:18px auto 0">It may have moved, or the address may be mistyped. These links will get you back on track.</p>
                 <div class="ctas" style="justify-content:center">
                     <a class="btn btn-primary" href="{{ url("/") }}">Go to the homepage</a>
-                        <a class="btn btn-ghost" href="services.php">Explore services</a>
+                        <a class="btn btn-ghost" href="{{ url('page/'.posttype_url('services')) }}">Explore services</a>
                         <a class="btn btn-ghost" href="{{ url('page/contact.html') }}">Contact us</a>
                     </div>  
             </div>

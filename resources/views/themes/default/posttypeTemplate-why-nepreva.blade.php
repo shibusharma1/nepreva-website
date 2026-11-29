@@ -11,7 +11,7 @@
                         <p class="lead">{{ strip_tags($data->content) }}</p>
                         <div class="ctas">
                             <a class="btn btn-primary" href="#start">Build your delivery team</a>
-                            <a class="btn btn-ghost" href="how-we-work.php">See how we work</a>
+                            <a class="btn btn-ghost" href="{{ geturl('how-we-work') }}">See how we work</a>
                         </div>
                     </div>
                     @include('themes.default.common.aside')

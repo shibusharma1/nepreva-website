@@ -45,11 +45,17 @@ class FrontpageController extends Controller
   public function index()
   {
     $banner = BannerModel::first();
-    $posts = PostModel::where('post_type', 1)->with('associatePosts')->orderBy('post_order', 'asc')->paginate(10);
+    $posts = PostModel::where('post_type', 1)->where('post_parent', 0)->with('associatePosts')->orderBy('post_order', 'asc')->paginate(10);
     $services = PostModel::where(['post_type' => '2', 'post_parent' => '0', 'status' => 1])->orderBy('post_order', 'asc')->get();
+    $whynepal = PostModel::where(['id' => '225', 'post_type' => '3', 'post_parent' => '0', 'status' => 1])->orderBy('post_order', 'asc')->first();
+    $professionalfoundation = PostModel::where(['id' => '224', 'post_type' => '3', 'post_parent' => '0', 'status' => 1])->orderBy('post_order', 'asc')->first();
+    $insights = PostModel::where('post_type', 4)->whereNot('post_parent', 0)->with('associatePosts')->inRandomOrder()->limit(3)->get();
+    $trustandsecurity = PostModel::where(['id' => '227', 'post_type' => '3', 'post_parent' => '0', 'status' => 1])->with('associatePosts')->orderBy('post_order', 'asc')->first();
+    $faqTitle = PostModel::where(['post_type' => '3', 'id' => '235', 'status' => 1])->first();
+    $faqIds = PostModel::where(['post_type' => '3', 'post_parent' => '235', 'status' => 1])->orderBy('post_order', 'asc')->pluck('id');
+    $faqs = AssociatedPostModel::whereIn('post_id', $faqIds)->inRandomOrder()->limit(7)->get();
 
-
-    return view('themes.default.frontpage', compact('banner','posts','services'));
+    return view('themes.default.frontpage', compact('banner', 'posts', 'services', 'whynepal', 'trustandsecurity', 'professionalfoundation', 'insights', 'faqTitle', 'faqs'));
   }
 
   // public function search(Request $request)
@@ -148,8 +154,9 @@ class FrontpageController extends Controller
     }
     $related_posts = PostModel::where('post_type', $data->post_type)->where('id', '!=', $data['id'])->where('post_parent', 0)->inRandomOrder()->limit(6)->get();
     $multiphotos = $data->images()->orderBy('created_at', 'desc')->paginate(6);
-
-    return view('themes.default.' . $data['template'] . '', compact('data', 'data_child', 'associated_posts', 'documents', 'pos_type', 'related_posts', 'multiphotos'));
+    $insightIds = PostModel::where(['post_type' => '4', 'post_parent' => '0', 'status' => 1])->orderBy('post_order', 'asc')->pluck('id');
+    $insights = PostModel::whereIn('post_parent', $insightIds)->inRandomOrder()->limit(2)->get();
+    return view('themes.default.' . $data['template'] . '', compact('data', 'data_child', 'associated_posts', 'documents', 'pos_type', 'related_posts', 'multiphotos','insights'));
   }
 
   // public function product_detail($uri)

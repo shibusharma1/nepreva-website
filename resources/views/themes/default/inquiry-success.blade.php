@@ -129,9 +129,9 @@
 
       <!-- Action CTAs -->
       <div class="ctas" style="justify-content:center;margin-top:36px">
-        <a class="btn btn-primary" href="index.php">Return to Homepage</a>
-        <a class="btn btn-ghost" href="services.php">Explore Services</a>
-        <a class="btn btn-ghost" href="how-we-work.php">How We Work</a>
+        <a class="btn btn-primary" href="{{ url('/') }}">Return to Homepage</a>
+        <a class="btn btn-ghost" href="{{ url('page/'.posttype_url('services')) }}">Explore Services</a>
+        <a class="btn btn-ghost" href="{{ geturl('how-we-work') }}">How We Work</a>
       </div>
 
     </div>

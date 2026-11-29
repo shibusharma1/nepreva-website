@@ -7,7 +7,7 @@
             <section class="phero">
                 <div class="wrap g">
                     <div>
-                        <a class="crumb" href="services.php">
+                        <a class="crumb" href="{{ url('page/'.posttype_url('services')) }}">
                             <svg class="ico">
                                 <use href="#i-chev" />
                             </svg>All services</a>

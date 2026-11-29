@@ -11,7 +11,7 @@
                         <p class="lead">Straight answers on scope, quality, security and how an engagement works. If yours
                             isn’t here, send it with your proposal request.</p>
                         <div class="ctas"><a class="btn btn-primary" href="#start">Build your delivery team</a><a
-                                class="btn btn-ghost" href="contact.php">Contact us</a></div>
+                                class="btn btn-ghost" href="{{ url('page/'.posttype_url('about')) }}">Contact us</a></div>
                     </div>
                     <aside class="glance">
                         <h2>Quick answers</h2>

@@ -10,7 +10,7 @@
                         <h1>{!! $data->post_excerpt !!}</h1>
                         <p class="lead">{{ strip_tags($data->post_content) }}</p>
                         <div class="ctas"><a class="btn btn-primary" href="#start">Build your delivery team</a><a
-                                class="btn btn-ghost" href="services.php">Explore services</a></div>
+                                class="btn btn-ghost" href="{{ url('page/'.posttype_url('services')) }}">Explore services</a></div>
                     </div>
                     @include('themes.default.common.aside')
                 </div>
