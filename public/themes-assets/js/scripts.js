@@ -313,53 +313,16 @@
     var mt = $("#mtabs"),
         mp = $("#mpanel");
     if (mt && mp) {
-        var MODELS = [
-            {
-                n: "Dedicated team",
-                b: "Best when you have steady, ongoing volume and want a named team that learns your business.",
-                f: [
-                    "A named team working exclusively on your engagements",
-                    "Learns your clients, templates and conventions",
-                    "Grows by adding people to the same team",
-                ],
-            },
-            {
-                n: "Managed service",
-                b: "Best when you want an outcome, such as a close, a payroll or a report set, delivered against agreed SLAs.",
-                f: [
-                    "Outcome-based scope with agreed service levels",
-                    "Performance reported against those levels",
-                    "Nepreva manages the team and the capacity",
-                ],
-            },
-            {
-                n: "Project support",
-                b: "Best for defined-scope work such as a clean-up, a model or a one-off review.",
-                f: [
-                    "Fixed scope and an agreed timeline",
-                    "A clear hand-over at the end",
-                    "A low-risk first step before a longer engagement",
-                ],
-            },
-            {
-                n: "Peak-season capacity",
-                b: "Best for filing seasons and deadline spikes that outpace your headcount.",
-                f: [
-                    "Capacity added for the weeks you need it",
-                    "Scaled back once the peak passes",
-                    "No recruitment cycle each time",
-                ],
-            },
-            {
-                n: "Hybrid delivery",
-                b: "Best when a stable core is complemented by periodic surges.",
-                f: [
-                    "A dedicated core team",
-                    "Flexible capacity layered on top as volume changes",
-                    "One governance structure across both",
-                ],
-            },
-        ];
+        // Get engagement models from Laravel
+        var dataElement = document.getElementById("engagement-models-data");
+        var MODELS = [];
+        if (dataElement) {
+            try {
+                MODELS = JSON.parse(dataElement.textContent);
+            } catch (error) {
+                console.error("Engagement Models JSON parsing failed:", error);
+            }
+        }
         MODELS.forEach(function (m, i) {
             var b = document.createElement("button");
             b.setAttribute("role", "tab");
@@ -373,8 +336,10 @@
             });
             mt.appendChild(b);
         });
+
         function showModel(i) {
             var m = MODELS[i];
+            if (!m) return;
             mp.innerHTML =
                 "<h3>" +
                 m.n +
@@ -388,112 +353,84 @@
                     .join("") +
                 "</ul>";
         }
-        showModel(0);
-    }
 
+        if (MODELS.length > 0) {
+            showModel(0);
+        }
+    }
+    
     /* ---------- Quality Chain Tabs (Homepage) ---------- */
+    var dataElement = document.getElementById("quality-chain-data");
     var pp = $("#pipe"),
         pd = $("#pdetail");
+
     if (pp && pd) {
-        var QC = [
-            {
-                n: "Brief",
-                i: "i-doc",
-                t: "Your instructions come first",
-                p: "Your methodology, templates and instructions are documented before work starts. The team follows them as given, rather than substituting a generic default.",
-                c: [
-                    "Documented standard operating procedures",
-                    "Client-specific instructions and templates",
-                    "Defined preparer, reviewer and partner roles",
-                    "Agreed turnaround and escalation path",
-                ],
-            },
-            {
-                n: "Prepare",
-                i: "i-pen",
-                t: "Prepared against procedure",
-                p: "The preparer completes the work against the documented procedure and self-checks it before it moves on. Automation is used where it removes repetitive effort.",
-                c: [
-                    "Preparer self-check",
-                    "Work performed in your systems",
-                    "Automated outputs flagged for human review",
-                    "Supporting documentation filed as work proceeds",
-                ],
-            },
-            {
-                n: "Review",
-                i: "i-eye",
-                t: "An independent second pair of eyes",
-                p: "A reviewer separate from the preparer performs maker-checker review. Review notes are logged and tracked until they are closed, never left informal.",
-                c: [
-                    "Maker-checker on every deliverable",
-                    "Review notes tracked to closure",
-                    "Chartered Accountant reviewer",
-                    "Exceptions escalated, not absorbed",
-                ],
-            },
-            {
-                n: "Sign-off",
-                i: "i-usercheck",
-                t: "Partner accountability",
-                p: "Technical and partner-level sign-off happens before anything leaves Nepreva. A named partner is accountable for each engagement.",
-                c: [
-                    "Technical review before client delivery",
-                    "Named partner oversight",
-                    "Human review of all automated outputs",
-                    "Quality record retained",
-                ],
-            },
-            {
-                n: "Deliver",
-                i: "i-send",
-                t: "Ready for your own sign-off",
-                p: "You receive work that is ready for your review and approval. Your feedback goes back into the brief, so the next cycle starts better than the last.",
-                c: [
-                    "Delivered in your format",
-                    "Handed over for your sign-off",
-                    "Client feedback captured",
-                    "Improvements fed into the next cycle",
-                ],
-            },
-        ];
-        QC.forEach(function (q, i) {
-            var b = document.createElement("button");
-            b.className = "node";
-            b.setAttribute("role", "tab");
-            b.setAttribute("aria-selected", i === 0);
-            b.innerHTML =
-                '<span class="dot">' + ico(q.i) + "</span><b>" + q.n + "</b>";
-            b.addEventListener("click", function () {
-                pp.querySelectorAll(".node").forEach(function (x) {
-                    x.setAttribute("aria-selected", x === b);
-                });
-                showQ(i);
-            });
-            pp.appendChild(b);
-        });
-        function showQ(i) {
-            var q = QC[i];
-            pd.innerHTML =
-                "<div><h3>" +
-                q.t +
-                "</h3><p>" +
-                q.p +
-                '</p></div><div class="ctl">' +
-                q.c
-                    .map(function (t) {
-                        return (
-                            "<div>" +
-                            ico("i-check") +
-                            "<span>" +
-                            t +
-                            "</span></div>"
-                        );
-                    })
-                    .join("") +
-                "</div>";
+        // Get Laravel data from Blade
+        var dataElement = document.getElementById("quality-chain-data");
+
+        var QC = [];
+
+        if (dataElement) {
+            try {
+                QC = JSON.parse(dataElement.textContent);
+            } catch (error) {
+                console.error("Quality Chain JSON parsing failed:", error);
+            }
         }
-        showQ(0);
+
+        if (QC.length > 0) {
+            QC.forEach(function (q, i) {
+                var b = document.createElement("button");
+
+                b.className = "node";
+                b.setAttribute("role", "tab");
+                b.setAttribute("aria-selected", i === 0);
+
+                b.innerHTML =
+                    '<span class="dot">' +
+                    ico(q.i) +
+                    "</span><b>" +
+                    q.n +
+                    "</b>";
+
+                b.addEventListener("click", function () {
+                    pp.querySelectorAll(".node").forEach(function (x) {
+                        x.setAttribute("aria-selected", x === b);
+                    });
+
+                    showQ(i);
+                });
+
+                pp.appendChild(b);
+            });
+
+            function showQ(i) {
+                var q = QC[i];
+
+                if (!q) return;
+
+                pd.innerHTML =
+                    "<div><h3>" +
+                    q.t +
+                    "</h3><p>" +
+                    q.p +
+                    '</p></div><div class="ctl">' +
+                    q.c
+                        .map(function (t) {
+                            return (
+                                "<div>" +
+                                ico("i-check") +
+                                "<span>" +
+                                t +
+                                "</span></div>"
+                            );
+                        })
+                        .join("") +
+                    "</div>";
+            }
+
+            showQ(0);
+        }
     }
 
     /* ---------- Time-zone Overlap (Homepage) ---------- */

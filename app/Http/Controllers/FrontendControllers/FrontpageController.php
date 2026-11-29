@@ -51,58 +51,87 @@ class FrontpageController extends Controller
     $professionalfoundation = PostModel::where(['id' => '224', 'post_type' => '3', 'post_parent' => '0', 'status' => 1])->orderBy('post_order', 'asc')->first();
     $insights = PostModel::where('post_type', 4)->whereNot('post_parent', 0)->with('associatePosts')->inRandomOrder()->limit(3)->get();
     $trustandsecurity = PostModel::where(['id' => '227', 'post_type' => '3', 'post_parent' => '0', 'status' => 1])->with('associatePosts')->orderBy('post_order', 'asc')->first();
+    $technologyAndAi  = PostModel::where(['id' => '228', 'post_type' => '3', 'post_parent' => '0', 'status' => 1])->with('associatePosts')->orderBy('post_order', 'asc')->first();
     $faqTitle = PostModel::where(['post_type' => '3', 'id' => '235', 'status' => 1])->first();
     $faqIds = PostModel::where(['post_type' => '3', 'post_parent' => '235', 'status' => 1])->orderBy('post_order', 'asc')->pluck('id');
     $faqs = AssociatedPostModel::whereIn('post_id', $faqIds)->inRandomOrder()->limit(7)->get();
 
-    return view('themes.default.frontpage', compact('banner', 'posts', 'services', 'whynepal', 'trustandsecurity', 'professionalfoundation', 'insights', 'faqTitle', 'faqs'));
+    // DELIVERY MODELS
+    $engagementModels = $posts[5]->children->sortBy('post_order')->map(function ($item) {
+      preg_match_all('/<li\b[^>]*>(.*?)<\/li>/is', $item->post_content ?? '', $matches);
+
+      return [
+        'n' => $item->post_title,
+        'b' => $item->post_excerpt,
+        'f' => array_map(
+          fn($value) => trim(strip_tags($value)),
+          $matches[1] ?? []
+        ),
+      ];
+    })->values();
+
+    // QUALITY CHAIN
+    $iconDefaults = ['Brief'    => 'i-doc', 'Prepare'  => 'i-pen', 'Review'   => 'i-eye', 'Sign-off' => 'i-usercheck', 'Deliver'  => 'i-send',];
+
+    $deliveryModels = PostModel::where('post_parent', 265)->where('status', 1)->orderBy('post_order', 'asc')->get()
+      ->map(function ($item) use ($iconDefaults) {
+        preg_match_all('/<li\b[^>]*>(.*?)<\/li>/is', $item->post_content ?? '', $matches);
+        return [
+          'n' => $item->post_title,
+          'i' => $item->icon ?: ($iconDefaults[$item->post_title] ?? 'i-doc'),
+          't' => $item->sub_title,
+          'p' => $item->post_excerpt,
+          'c' => array_map(
+            fn($value) => trim(strip_tags($value)),
+            $matches[1] ?? []
+          ),
+        ];
+      })
+      ->values();
+
+    // TECHNOLOGY AND AI LEDGER
+    $ledgerColumns = [];
+    if ($technologyAndAi && !empty($technologyAndAi->post_content)) {
+      $dom = new \DOMDocument();
+      libxml_use_internal_errors(true);
+      $dom->loadHTML(
+        '<?xml encoding="UTF-8">' . $technologyAndAi->post_content,
+        LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
+      );
+      libxml_clear_errors();
+      $tables = $dom->getElementsByTagName('table');
+      if ($tables->length > 0) {
+        $rows = $tables->item(0)->getElementsByTagName('tr');
+        foreach ($rows as $index => $row) {
+          $cells = $row->getElementsByTagName('td');
+          foreach ($cells as $columnIndex => $cell) {
+            if (!isset($ledgerColumns[$columnIndex])) {
+              $ledgerColumns[$columnIndex] = [
+                'title' => '',
+                'subtitle' => '',
+                'items' => [],
+              ];
+            }
+            if ($index === 0) {
+              $heading = $cell->getElementsByTagName('h3')->item(0);
+              $subtitle = $cell->getElementsByTagName('p')->item(0);
+              $ledgerColumns[$columnIndex]['title'] =
+                $heading ? trim($heading->textContent) : '';
+              $ledgerColumns[$columnIndex]['subtitle'] =
+                $subtitle ? trim($subtitle->textContent) : '';
+            } else {
+              $value = trim($cell->textContent);
+              if ($value !== '') {
+                $ledgerColumns[$columnIndex]['items'][] = $value;
+              }
+            }
+          }
+        }
+      }
+    }
+    $ledgerColumns = array_values($ledgerColumns);
+    return view('themes.default.frontpage', compact('banner', 'posts', 'services', 'whynepal', 'trustandsecurity', 'professionalfoundation', 'insights', 'faqTitle', 'faqs', 'technologyAndAi', 'engagementModels', 'deliveryModels', 'ledgerColumns'));
   }
-
-  // public function search(Request $request)
-  // {
-  //   $request->validate([
-  //     'q' => 'required|string|min:2|max:100',
-  //   ]);
-
-  //   $search = trim($request->input('q'));
-
-  //   $results = PostModel::query()
-  //     ->with('documents')
-  //     ->where('post_type', 2)
-  //     ->whereIn('post_parent', [26, 27, 28, 29, 45])
-  //     ->where('status', '1')
-  //     ->where('published', '1')
-  //     ->where('is_active', '1')
-  //     ->where('is_draft', '0')
-  //     ->where('is_trashed', '0')
-  //     ->where(function ($query) use ($search) {
-  //       $query->where('post_title', 'LIKE', "%{$search}%")
-  //         ->orWhere('sub_title', 'LIKE', "%{$search}%")
-  //         ->orWhere('post_excerpt', 'LIKE', "%{$search}%")
-  //         ->orWhere('post_content', 'LIKE', "%{$search}%")
-  //         ->orWhere('post_tags', 'LIKE', "%{$search}%")
-  //         ->orWhere('meta_keyword', 'LIKE', "%{$search}%")
-  //         ->orWhere('meta_description', 'LIKE', "%{$search}%");
-  //     })
-  //     ->orderByRaw("
-  //           CASE
-  //               WHEN post_title = ? THEN 1
-  //               WHEN post_title LIKE ? THEN 2
-  //               WHEN post_title LIKE ? THEN 3
-  //               WHEN sub_title LIKE ? THEN 4
-  //               ELSE 5
-  //           END
-  //       ", [
-  //       $search,
-  //       "{$search}%",
-  //       "%{$search}%",
-  //       "%{$search}%"
-  //     ])
-  //     ->orderBy('post_order')
-  //     ->paginate(10)
-  //     ->withQueryString();
-  //   return view('themes.default.search-results', compact('results', 'search'));
-  // }
 
   public function posttype($uri)
   {
@@ -156,7 +185,7 @@ class FrontpageController extends Controller
     $multiphotos = $data->images()->orderBy('created_at', 'desc')->paginate(6);
     $insightIds = PostModel::where(['post_type' => '4', 'post_parent' => '0', 'status' => 1])->orderBy('post_order', 'asc')->pluck('id');
     $insights = PostModel::whereIn('post_parent', $insightIds)->inRandomOrder()->limit(2)->get();
-    return view('themes.default.' . $data['template'] . '', compact('data', 'data_child', 'associated_posts', 'documents', 'pos_type', 'related_posts', 'multiphotos','insights'));
+    return view('themes.default.' . $data['template'] . '', compact('data', 'data_child', 'associated_posts', 'documents', 'pos_type', 'related_posts', 'multiphotos', 'insights'));
   }
 
   // public function product_detail($uri)

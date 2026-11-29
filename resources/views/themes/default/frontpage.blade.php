@@ -2,12 +2,12 @@
 @section('content')
     @php
         $page_title = 'Nepreva | Global Finance &amp; Accounting Delivery Partner';
-        $page_desc =
-            'Chartered Accountant-led accounting, audit support and finance delivery for international firms and businesses. Dedicated teams, partner governance, delivered from Nepal.';
+        $page_desc = 'Chartered Accountant-led accounting, audit support and finance delivery for international firms and businesses. Dedicated teams, partner governance, delivered from Nepal.';
         $show_mcta = true;
     @endphp
     <main id="main">
         <span id="top"></span>
+
         <!-- HERO -->
         <section class="hero">
             <svg class="hero-mark" aria-hidden="true" viewBox="0 0 321 295">
@@ -257,27 +257,31 @@
 
         <!-- NEPAL -->
         <section class="band sec" id="nepal">
-            <div class="wrap">
-                <div class="head-split">
+            <div class="wrap nepal">
+                <div>
                     <h2>{{ $whynepal->sub_title }}</h2>
-                    <p class="lead">{{ $whynepal->post_excerpt }}</p>
+                    <p class="lead" style="margin-top:20px">{{ $whynepal->post_excerpt }}</p>
+                    <div class="pts">
+                        @foreach ($whynepal->associatePosts as $item)
+                            <div>
+                                <h3>{{ $item->title }}</h3>
+                                <p>{{ strip_tags($item->brief) }}</p>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
-                <div class="vgrid">
-                    @foreach ($whynepal->associatePosts as $item)
-                        <div>
-                            <h3>{{ $item->title }}</h3>
-                            <p>{{ strip_tags($item->brief) }}</p>
-                        </div>
-                    @endforeach
+                <div class="tz">
+                    <h3>Your working day, next to ours</h3>
+                    <p class="small">Shown in Nepal time, using standard 09:00 to 17:30 office hours.</p>
+                    <div class="ztabs" role="tablist" aria-label="Your region" id="ztabs"></div>
+                    <div class="track" id="track"></div>
+                    <div class="tz-out">
+                        <span class="tz-big" id="tzBig"></span>
+                        <span class="tz-txt" id="tzTxt"></span>
+                    </div>
+                    <p class="tz-note">Standard time. Daylight saving moves these by an hour, and Nepal does not observe
+                        it.</p>
                 </div>
-                <p class="callout" style="margin-top:34px"><svg class="ico">
-                        <use href="#i-flag" />
-                    </svg>
-                    <span><b>What to weigh.</b> {{ $whynepal->associated_title }}
-                        <a class="tlink" href="why-nepal-is-emerging-as-a-delivery-destination.html">Read the
-                            full discussion</a>
-                    </span>
-                </p>
             </div>
         </section>
 
@@ -291,7 +295,7 @@
                 <div>
                     <h2>{{ $professionalfoundation->sub_title }}</h2>
                     <p class="lead">{{ strip_tags($professionalfoundation->post_excerpt) }}.</p>
-                    <a class="btn btn-light" href="{{ url('page/'.posttype_url('about')) }}">About our foundation</a>
+                    <a class="btn btn-light" href="{{ url('page/' . posttype_url('about')) }}">About our foundation</a>
                 </div>
                 <ul class="facts">
                     @php
@@ -344,20 +348,70 @@
                         @endif
                     @endforeach
                 </div>
-                <p class="cert"><svg class="ico">
+                <p class="cert">
+                    <svg class="ico">
                         <use href="#i-shield" />
-                    </svg>{{ $trustandsecurity->associated_title }}</p>
-                <div class="ledger">
-                    @foreach ($trustandsecurity->associatePosts->sortBy('ordering') as $child)
-                        @if (in_array($child->title, ['AI accelerates.', 'Professionals decide.']))
+                    </svg>{{ $trustandsecurity->associated_title }}
+                </p>
+                @php
+                    $ledgerColumns = [];
+                    if (!empty($technologyAndAi->post_content)) {
+                        $dom = new \DOMDocument();
+                        libxml_use_internal_errors(true);
+                        $dom->loadHTML(
+                            '<?xml encoding="UTF-8">' . $technologyAndAi->post_content,
+                            LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD,
+                        );
+                        libxml_clear_errors();
+                        $tables = $dom->getElementsByTagName('table');
+                        if ($tables->length > 0) {
+                            $table = $tables->item(0);
+                            $rows = $table->getElementsByTagName('tr');
+                            foreach ($rows as $index => $row) {
+                                $cells = $row->getElementsByTagName('td');
+                                foreach ($cells as $columnIndex => $cell) {
+                                    if (!isset($ledgerColumns[$columnIndex])) {
+                                        $ledgerColumns[$columnIndex] = [
+                                            'title' => '',
+                                            'subtitle' => '',
+                                            'items' => [],
+                                        ];
+                                    }
+                                    if ($index === 0) {
+                                        $heading = $cell->getElementsByTagName('h3')->item(0);
+                                        $subtitle = $cell->getElementsByTagName('p')->item(0);
+                                        $ledgerColumns[$columnIndex]['title'] = $heading
+                                            ? trim($heading->textContent)
+                                            : '';
+                                        $ledgerColumns[$columnIndex]['subtitle'] = $subtitle
+                                            ? trim($subtitle->textContent)
+                                            : '';
+                                    } else {
+                                        $value = trim($cell->textContent);
+                                        if ($value !== '') {
+                                            $ledgerColumns[$columnIndex]['items'][] = $value;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                @endphp
+                @if (count($ledgerColumns) > 0)
+                    <div class="ledger">
+                        @foreach ($ledgerColumns as $column)
                             <div>
-                                <h3>{{ $child->title }}</h3>
-                                <p class="sub">{{ $child->sub_title }}</p>
-                                {!! $child->brief !!}
+                                <h3>{{ $column['title'] }}</h3>
+                                <p class="sub">{{ $column['subtitle'] }}</p>
+                                <ul>
+                                    @foreach ($column['items'] as $item)
+                                        <li>{{ $item }}</li>
+                                    @endforeach
+                                </ul>
                             </div>
-                        @endif
-                    @endforeach
-                </div>
+                        @endforeach
+                    </div>
+                @endif
             </div>
         </section>
 
@@ -371,11 +425,12 @@
                 <ul>
                     @foreach ($insights as $insight)
                         <li>
-                        <a href="{{ geturl($insight->uri) }}" style="display:flex;justify-content:space-between;gap:20px;width:100%">
-                            {{ $insight->post_title}}
-                            <span>Read</span>
-                        </a>
-                    </li>
+                            <a href="{{ geturl($insight->uri) }}"
+                                style="display:flex;justify-content:space-between;gap:20px;width:100%">
+                                {{ $insight->post_title }}
+                                <span>Read</span>
+                            </a>
+                        </li>
                     @endforeach
                 </ul>
             </div>
@@ -386,18 +441,19 @@
             <div class="wrap faq">
                 <div>
                     <h2>{{ $faqTitle->post_excerpt }}</h2>
-                    <p class="lead" style="margin-top:20px">Don’t see yours? <a class="tlink" href="{{ geturl('faq') }}">See all
+                    <p class="lead" style="margin-top:20px">Don’t see yours? <a class="tlink"
+                            href="{{ geturl('faq') }}">See all
                             questions</a> or send it with your proposal request.</p>
                 </div>
                 <div class="faq-list">
                     @foreach ($faqs as $faq)
                         <details>
-                        <summary>{{ $faq->title }}<svg class="ico">
-                                <use href="#i-chev" />
-                            </svg>
-                        </summary>
-                        <p>{{ strip_tags($faq->brief) }}</p>
-                    </details>
+                            <summary>{{ $faq->title }}<svg class="ico">
+                                    <use href="#i-chev" />
+                                </svg>
+                            </summary>
+                            <p>{{ strip_tags($faq->brief) }}</p>
+                        </details>
                     @endforeach
                 </div>
             </div>
