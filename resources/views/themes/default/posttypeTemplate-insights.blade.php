@@ -14,9 +14,7 @@
                     @include('themes.default.common.aside')
                 </div>
             </section>
-            @php
-                // dd($posts->where('post_parent',0));
-            @endphp
+
             <section class="band sec">
                 <div class="wrap">
                     <div class="filters"><button data-c="all" aria-pressed="true">All</button>

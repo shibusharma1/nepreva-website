@@ -147,7 +147,7 @@ class FrontpageController extends Controller
       $data['template'] = $data['template'];
     }
     if ($data) {
-      $posts = PostModel::where('post_type', $data->id)->with('associatePosts')->orderBy('post_order', 'asc')->paginate(10);
+      $posts = PostModel::where('post_type', $data->id)->with('associatePosts')->orderBy('post_order', 'asc')->paginate(50);
     }
     $documents = PostDocModel::where('post_id', $data['id'])->orderBy('ordering', 'desc')->get();
     $career = PostModel::where('post_type', 10)->where('id', 153)->with('associatePosts')->orderBy('post_order', 'asc')->paginate(6);

@@ -49,6 +49,7 @@
                     <a href="{{ url(posttype_url($navmenu->uri)) }}">{{ $navmenu->post_type }}</a>
                 @endforeach
                 <a href="{{ route('page.pagedetail', ['parent' => 'why-nepreva', 'uri' => 'faq']) }}">FAQ</a>
+                <a href="{{ url(posttype_url('careers')) }}">Careers</a>
                 <p class="small" style="color:#A8B3D3;margin-top:14px">
                     <a href="mailto: {{ $setting->email_primary }}">{{ $setting->email_primary }}</a>
                     {{ $setting->address }}
@@ -64,8 +65,7 @@
             <span>
                 <a href="{{ url(posttype_url('privacy-policy')) }}" style="display:inline">Privacy Policy</a>
                 &nbsp;&nbsp;
-                <a href="{{ url(posttype_url('terms-of-use')) }}" style="display:inline">Terms of
-                    Use</a>
+                <a href="{{ url(posttype_url('terms-of-use')) }}" style="display:inline">Terms of Use</a>
             </span>
         </div>
     </div>

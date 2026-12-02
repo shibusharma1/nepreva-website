@@ -141,7 +141,7 @@
                         </div>
                     </div>
 
-                    @if (!in_array($data->id, [6, 7 ,8 ,9 ,]))
+                    @if (!in_array($data->id, [1, 6, 7 ,8 ,9 ,]))
                     <div class="panel" style="border:none !important;">
                         <div class="panel-heading">
                             <span class="panel-title">Information Section</span>

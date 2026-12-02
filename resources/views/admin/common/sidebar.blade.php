@@ -34,9 +34,10 @@
             @if (checkAuth(2))
                 <li>
                     @if (Request::segment(2) == 'about' ||
+                            Request::segment(2) == 'home' ||
                             Request::segment(3) == 'about' ||
                             Request::segment(2) == 'contact' ||
-                            Request::segment(2) == 'career' ||
+                            Request::segment(2) == 'careers' ||
                             Request::segment(2) == 'mission' ||
                             Request::segment(2) == 'services' ||
                             Request::segment(2) == 'why-nepreva' ||

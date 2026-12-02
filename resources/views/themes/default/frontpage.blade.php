@@ -290,7 +290,7 @@
             <div class="wrap in">
                 <div>
                     <h2>{{ $professionalfoundation->sub_title }}</h2>
-                    <p class="lead">{{ strip_tags($professionalfoundation->post_excerpt) }}.</p>
+                    <p class="lead">{{ strip_tags($professionalfoundation->post_excerpt) }}</p>
                     <a class="btn btn-light" href="{{ url(posttype_url('about')) }}">About our foundation</a>
                 </div>
                 <ul class="facts">

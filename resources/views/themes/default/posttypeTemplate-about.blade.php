@@ -98,6 +98,31 @@
                 </div>
             </section>
 
+            <section class="band sec" id="delivery-governance">
+                <div class="wrap">
+                    <div class="head-split">
+                        <h2>{{ $posts[6]->post_title }}</h2>
+                        <p class="lead">{{ strip_tags($posts[6]->post_excerpt) }}</p>
+                    </div>
+                    <ul class="dl">
+                        @php
+                            $facts = $posts[6]->post_content;
+                            preg_match_all('/<li[^>]*>(.*?)<\/li>/is', $facts, $matches);
+                        @endphp
+                        @foreach ($matches[1] as $fact)
+                            <li>
+                                <svg class="ico">
+                                    <use href="#i-check" />
+                                </svg>
+                                {!! trim(strip_tags($fact)) !!}
+                            </li>
+                        @endforeach
+                    </ul>
+                    <p class="callout"><svg class="ico">
+                            <use href="#i-shield" />
+                        </svg><span>{{ strip_tags($posts[6]->associated_title) }}</span></p>
+                </div>
+            </section>
 
             <section class="found sec">
                 <svg class="mk" aria-hidden="true" viewBox="0 0 286 275"

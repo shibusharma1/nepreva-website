@@ -5,10 +5,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>
+        {{ !empty($data->meta_keyword) ? ($data->meta_keyword) : 'Nepreva | Global Finance & Accounting Delivery Partner' }}
+    </title>
+    {{-- <title>
         {{ !empty($data->post_title) || !empty($data->post_type)
             ? ($data->post_title ?? $data->post_type) . ' | ' . config('app.name')
             : 'Nepreva | Global Finance & Accounting Delivery Partner' }}
-    </title>
+    </title> --}}
     {{-- Dynamic SEO Description --}}
     <meta name="description"
         content="{{ $data->meta_description ?? 'Chartered Accountant-led accounting, audit support and finance delivery for international firms and businesses. Dedicated teams, partner governance, delivered from Nepal.' }}">
