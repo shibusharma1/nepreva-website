@@ -86,8 +86,10 @@
                                 </span>
                                 <div>
                                     <h3>{{ $person->title }}</h3>
-                                    {{-- {!! $person->brief !!} --}}
-                                    {{ strip_tags($person->brief) }}
+                                    <p>
+                                        <strong>{{ strip_tags($person->sub_title) }}</strong>
+                                    </p>
+                                    <p>{{ strip_tags($person->brief) }}</p>
                                 </div>
                             </div>
                         @endforeach
@@ -183,7 +185,7 @@
                     @endforeach
 
                     <p style="margin-top:24px">
-                        <a class="tlink" href="{{ url('page/career.html') }}">See all roles and how we hire
+                        <a class="tlink" href="{{ url(posttype_url('careers')) }}">See all roles and how we hire
                             <svg class="ico">
                                 <use href="#i-arrow" />
                             </svg>

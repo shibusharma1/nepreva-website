@@ -1,10 +1,5 @@
 @extends('themes.default.common.master')
 @section('content')
-    @php
-        $page_title = 'Nepreva | Global Finance &amp; Accounting Delivery Partner';
-        $page_desc = 'Chartered Accountant-led accounting, audit support and finance delivery for international firms and businesses. Dedicated teams, partner governance, delivered from Nepal.';
-        $show_mcta = true;
-    @endphp
     <main id="main">
         <span id="top"></span>
 
@@ -74,8 +69,7 @@
                     </li>
                     <li><strong>{{ $setting->group_professionals }}</strong><span>professionals across the group</span></li>
                     <li><strong>{{ $setting->chartered_accountants }}</strong><span>Chartered Accountants</span></li>
-                    <li><strong>{{ $setting->active_markets }}</strong><span>active markets:
-                            {{ $setting->active_countries }}</span></li>
+                    <li><strong>{{ $setting->active_markets }}</strong><span>active markets: {{ $setting->active_countries }}</span></li>
                 </ul>
             </div>
         </section>
@@ -109,8 +103,10 @@
                                 @endforeach
                             </ul>
                             {{-- correct it later --}}
-                            <a class="tlink" href="{{ url($child->uri) }}">
-                                Explore {{ $child->title }}
+                            <a class="tlink" href="{{ route('page.pagedetail', ['parent' => 'services', 'uri' => $child->uri]) }}">
+                                {{-- Explore {{ $child->title }} --}}
+                                Explore {{ $loop->index === 0 ? 'Firms Solutions' : 'Finance Solutions' }}
+
                                 <svg class="ico">
                                     <use href="#i-arrow" />
                                 </svg>
@@ -195,7 +191,7 @@
                 </div>
                 <div class="rows">
                     @foreach ($services->skip(2) as $service)
-                        <a class="row" href="{{ geturl($service->uri) }}">
+                        <a class="row" href="{{ route('page.pagedetail', ['parent' => 'services', 'uri' => $service->uri]) }}">
                             <div>
                                 <h3>{{ $service->post_title }}</h3>
                                 <p class="pr">{{ $service->icon }}</p>
@@ -295,7 +291,7 @@
                 <div>
                     <h2>{{ $professionalfoundation->sub_title }}</h2>
                     <p class="lead">{{ strip_tags($professionalfoundation->post_excerpt) }}.</p>
-                    <a class="btn btn-light" href="{{ url('page/' . posttype_url('about')) }}">About our foundation</a>
+                    <a class="btn btn-light" href="{{ url(posttype_url('about')) }}">About our foundation</a>
                 </div>
                 <ul class="facts">
                     @php
@@ -425,7 +421,7 @@
                 <ul>
                     @foreach ($insights as $insight)
                         <li>
-                            <a href="{{ geturl($insight->uri) }}"
+                            <a href="{{ route('page.pagedetail', ['parent' => 'insight', 'uri' => $insight->uri]) }}"
                                 style="display:flex;justify-content:space-between;gap:20px;width:100%">
                                 {{ $insight->post_title }}
                                 <span>Read</span>
@@ -442,7 +438,7 @@
                 <div>
                     <h2>{{ $faqTitle->post_excerpt }}</h2>
                     <p class="lead" style="margin-top:20px">Don’t see yours? <a class="tlink"
-                            href="{{ geturl('faq') }}">See all
+                            href="{{ route('page.pagedetail', ['parent' => 'why-nepreva', 'uri' => 'faq']) }}">See all
                             questions</a> or send it with your proposal request.</p>
                 </div>
                 <div class="faq-list">
@@ -462,4 +458,13 @@
         <!-- FINAL CTA -->
         @include('themes.default.common.cta-build-your-delivery-team')
     </main>
+    {{-- Engagement Models Data --}}
+    <script type="application/json" id="engagement-models-data">
+    @json($engagementModels)
+</script>
+
+    {{-- Quality Chain Data --}}
+    <script type="application/json" id="quality-chain-data">
+    @json($deliveryModels)
+</script>
 @endsection

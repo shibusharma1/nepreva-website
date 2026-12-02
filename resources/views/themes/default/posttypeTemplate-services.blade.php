@@ -20,7 +20,7 @@
                 <div class="wrap">
                     <div class="rows">
                         @foreach ($services->skip(2) as $service)
-                            <a class="row" href="{{ geturl($service->uri) }}">
+                            <a class="row" href="{{ route('page.pagedetail', ['parent' => $data->uri, 'uri' => $service->uri]) }}">
                                 <div>
                                     <h3>{{ $service->post_title }}</h3>
                                     <p class="pr">{{ $service->icon }}</p>

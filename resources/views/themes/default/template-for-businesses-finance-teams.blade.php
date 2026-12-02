@@ -10,7 +10,7 @@
                         <h1>{!! $data->post_excerpt !!}</h1>
                         <p class="lead">{{ strip_tags($data->post_content) }}</p>
                         <div class="ctas"><a class="btn btn-primary" href="#start">Build your delivery team</a><a
-                                class="btn btn-ghost" href="{{ url('page/'.posttype_url('services')) }}">Explore services</a></div>
+                                class="btn btn-ghost" href="{{ url(posttype_url('services')) }}">Explore services</a></div>
                     </div>
                     @include('themes.default.common.aside')
                 </div>
@@ -66,7 +66,7 @@
                     </div>
                     <div class="rel r3x2">
                         @foreach ($related_posts as $service)
-                            <a href="{{ geturl($service->uri) }}">
+                            <a href="{{ route('page.pagedetail', ['parent' => $data->uri, 'uri' => $service->uri]) }}">
                                 <h3>{{ $service->post_title }}</h3>
                                 <p>{{ $service->icon }}</p>
                                 <span class="tlink">View service

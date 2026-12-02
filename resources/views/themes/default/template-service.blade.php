@@ -7,7 +7,7 @@
             <section class="phero">
                 <div class="wrap g">
                     <div>
-                        <a class="crumb" href="{{ url('page/'.posttype_url('services')) }}">
+                        <a class="crumb" href="{{ url(posttype_url('services')) }}">
                             <svg class="ico">
                                 <use href="#i-chev" />
                             </svg>All services</a>
@@ -114,7 +114,7 @@
                     <h2>Related services</h2>
                     <div class="rel">
                         @foreach ($related_posts->take(3) as $service)
-                             <a href="{{ geturl($service->uri) }}">
+                             <a href="{{ route('page.pagedetail', ['parent' => $data->uri, 'uri' => $service->uri]) }}">
                             <h3>{{ $service->post_title }}</h3>
                             <p>{{ $service->icon }}</p>
                             <span class="tlink">View service

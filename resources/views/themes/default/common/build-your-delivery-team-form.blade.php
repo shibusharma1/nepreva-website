@@ -2,7 +2,7 @@
     <h3>{{ $build_your_delivery_team_data->meta_keyword }}</h3>
     <p class="small">{{ $build_your_delivery_team_data->meta_description }}</p>
     @php
-        $isDeliveryTeamPage = request()->is('page/build-your-delivery-team.html');
+        $isDeliveryTeamPage = request()->is('build-your-delivery-team.html');
     @endphp
     <form action="{{ route('build_your_delivery_team') }}" method="POST" class="pform" novalidate>
         @csrf

@@ -8,7 +8,7 @@
             data-title="How audit firms can manage peak-season workloads | Nepreva">
             <section class="art-head">
                 <div class="wrap">
-                    <div class="in"><a class="crumb" href="{{ 'page/' . posttype_url('insights') }}">
+                    <div class="in"><a class="crumb" href="{{ posttype_url('insights') }}">
                             <svg class="ico">
                                 <use href="#i-chev" />
                             </svg>All insights</a>
@@ -47,7 +47,7 @@
                     <h2 style="margin-bottom:26px">Keep reading</h2>
                     <div class="acards" style="grid-template-columns:1fr 1fr">
                         @foreach ($insights as $insight)
-                            <a class="acard" href="{{ geturl($insight->uri) }}">
+                            <a class="acard" href="{{ route('page.pagedetail', ['parent' => $data->uri, 'uri' => $insight->uri]) }}">
                                 <span class="cat">{{ $insight->parent->post_title }}</span>
                                 <h3>{{ $insight->post_title }}</h3>
                                 <p>{{ strip_tags($insight->brief) }}</p>

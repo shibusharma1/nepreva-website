@@ -28,7 +28,7 @@
 
                         @foreach ($posts->where('post_parent', '!=', 0) as $insight)
                             <a class="acard {{ $loop->first ? 'feat' : '' }}" data-cat="{{ $insight->parent->post_title }}"
-                                href="{{ geturl($insight->uri) }}">
+                                href="{{ route('page.pagedetail', ['parent' => $data->uri, 'uri' => $insight->uri]) }}">
                                 <span class="cat">{{ $insight->parent->post_title }} &nbsp;·&nbsp;
                                     {{ $insight->post_tags }}</span>
                                 <h3>{{ $insight->post_title }}</h3>

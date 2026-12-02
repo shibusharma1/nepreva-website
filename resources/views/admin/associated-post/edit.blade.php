@@ -28,7 +28,7 @@
               </div>
             </div>
           </div>
-          @if (Request::segment(3) == 'home' && in_array($data->id,['223','224']))
+          @if (in_array(Request::segment(3), ['home','about']) && in_array($data->id,['35','36','223','224']))
             <div class="form-group">
               <label for="title" class="col-lg-2 control-label">Sub Title</label>
               <div class="col-lg-8">

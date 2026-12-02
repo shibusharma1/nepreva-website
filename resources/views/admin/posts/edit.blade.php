@@ -225,8 +225,8 @@
                     @if (Request::segment(2) != 'build-your-delivery-team' &&
                             Request::segment(2) != 'career' &&
                             Request::segment(2) != 'about' &&
-                            (Request::segment(2) == 'services' &&
-                                in_array($data->id, ['167', '172', '177', '182', '187', '192', '197', '202', '207', '212', '217'])))
+                            (in_array(Request::segment(2), ['services','why-nepreva']) &&
+                                in_array($data->id, ['167', '172', '177', '182', '187', '192', '197', '202', '207', '212', '217','229','235'])))
                         <div class="form-group">
                             <label for="inputStandard" class="col-lg-2 control-label">Meta Key</label>
                             <div class="col-lg-9">
@@ -241,8 +241,8 @@
                     @if (Request::segment(2) != 'build-your-delivery-team' &&
                             Request::segment(2) != 'career' &&
                             Request::segment(2) != 'about' &&
-                            (Request::segment(2) == 'services' &&
-                                in_array($data->id, ['167', '172', '177', '182', '187', '192', '197', '202', '207', '212', '217'])))
+                           (in_array(Request::segment(2), ['services','why-nepreva']) &&
+                                in_array($data->id, ['167', '172', '177', '182', '187', '192', '197', '202', '207', '212', '217','229','235'])))
                         <div class="form-group">
                             <label class="col-lg-2 control-label" for="textArea3"> Meta Description </label>
                             <div class="col-lg-9">

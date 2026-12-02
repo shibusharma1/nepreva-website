@@ -130,11 +130,13 @@ class FrontpageController extends Controller
       }
     }
     $ledgerColumns = array_values($ledgerColumns);
-    return view('themes.default.frontpage', compact('banner', 'posts', 'services', 'whynepal', 'trustandsecurity', 'professionalfoundation', 'insights', 'faqTitle', 'faqs', 'technologyAndAi', 'engagementModels', 'deliveryModels', 'ledgerColumns'));
+    return view('themes.default.frontpage', compact( 'banner', 'posts', 'services', 'whynepal', 'trustandsecurity', 'professionalfoundation', 'insights', 'faqTitle', 'faqs', 'technologyAndAi', 'engagementModels', 'deliveryModels', 'ledgerColumns' ));
+    // return view('themes.default.frontpage', compact('banner', 'posts', 'services', 'whynepal', 'trustandsecurity', 'professionalfoundation', 'insights', 'faqTitle', 'faqs', 'technologyAndAi', 'engagementModels', 'deliveryModels', 'ledgerColumns'));
   }
 
   public function posttype($uri)
   {
+    
     if (!check_posttype_uri($uri)) {
       abort(404);
     }
@@ -155,9 +157,9 @@ class FrontpageController extends Controller
     return view('themes.default.' . $data['template'] . '', compact('data', 'documents', 'posts', 'setting', 'career', 'services'));
   }
 
-  public function pagedetail($uri)
+   public function pagedetail($parent, $uri)
   {
-
+// dd([$uri]);
     if (!check_uri($uri)) {
       abort(404);
     }
@@ -307,14 +309,14 @@ class FrontpageController extends Controller
         'country'   => 'nullable|string|max:100',
         'role'      => 'nullable|string|max:150',
 
-        'svc'       => 'nullable|string|max:255',
+        'svc'       => 'nullable|string',
         'volume'    => 'nullable|string|max:100',
         'cur'       => 'nullable|string|max:100',
         'des'       => 'nullable|string|max:100',
         'systems'   => 'nullable|string|max:100',
 
         'timeline'  => 'nullable|string|max:100',
-        'model'     => 'nullable|string|max:150',
+        'model'     => 'nullable|string',
 
         'msg'       => 'nullable|string|max:5000',
       ]);
@@ -359,10 +361,9 @@ class FrontpageController extends Controller
         );
       }
     } catch (ValidationException $e) {
-      return redirect()->back()->withInput()->with([
-        'error' => true,
-        'message' => $e->validator->errors()->all()
-      ]);
+       return redirect()->back()
+        ->withInput()
+        ->withErrors($e->validator);
     } catch (\Exception $e) {
       \Log::error('Delivery Team Request Error: ' . $e->getMessage());
       return redirect()->back()->withInput()->with([
@@ -391,11 +392,11 @@ class FrontpageController extends Controller
         'full_name' => 'required|string|max:255',
         'email' => 'required|email',
         // 'number' => 'nullable|string|max:255',
-        'model' => 'nullable|string|max:255',
-        'message' => 'nullable|string|max:255',
+        'model' => 'nullable|string',
+        'message' => 'nullable|string',
         'country' => 'nullable|string|max:255',
-        'company' => 'nullable|string|max:255',
-        'svc' => 'nullable|string|max:255',
+        'company' => 'nullable|string',
+        'svc' => 'nullable|string',
       ]);
 
       if ($request->isMethod('post')) {
@@ -413,8 +414,7 @@ class FrontpageController extends Controller
         // return new ContactMail();
         // Mail::to($request->email)->send(new ContactMail());
         $setting = SettingModel::where('id', 1)->first();
-        Log::info('Setting email', [$setting->email_primary]);
-        $adminEmail = "ss02001135@gmail.com";
+        $adminEmail = $setting->email_primary;
 
         Mail::to($adminEmail)
           ->queue(new ContactMail($contact));

@@ -126,14 +126,12 @@
           </div>
         </div>
       </div>
-
       <!-- Action CTAs -->
       <div class="ctas" style="justify-content:center;margin-top:36px">
         <a class="btn btn-primary" href="{{ url('/') }}">Return to Homepage</a>
-        <a class="btn btn-ghost" href="{{ url('page/'.posttype_url('services')) }}">Explore Services</a>
-        <a class="btn btn-ghost" href="{{ geturl('how-we-work') }}">How We Work</a>
+        <a class="btn btn-ghost" href="{{ url(posttype_url('services')) }}">Explore Services</a>
+        <a class="btn btn-ghost" href="{{ route('page.pagedetail', ['parent' => 'why-nepreva', 'uri' => 'how-we-work']) }}">How We Work</a>
       </div>
-
     </div>
   </section>
 </main>

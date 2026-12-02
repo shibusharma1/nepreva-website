@@ -16,7 +16,7 @@ class AppointmentModel extends Model
         'phone',
         'country',
         'location',
-        'service',
+        'services',
         'appointment_date',
         'appointment_time',
         'subject',

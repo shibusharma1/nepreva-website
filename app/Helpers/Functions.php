@@ -122,13 +122,18 @@ function geturl($uri = NULL, $page_key = NULL)
   return url($data->uri . '.html');
 }
 
-function posttype_url($uri)
+function posttype_url($uri = NULL)
 {
   $count = PostTypeModel::where(['uri' => $uri])->count();
   $data = PostTypeModel::where(['uri' => $uri])->first();
+  if (!$data || is_null($data->uri)) {
+    return 'contact.html';
+  }
+
   if ($count > 1) {
     return $data->page_key . '.html';
   }
+
   return $data->uri . '.html';
 }
 

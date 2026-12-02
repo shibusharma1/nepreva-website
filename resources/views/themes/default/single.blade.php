@@ -53,7 +53,7 @@
                                 class="btn-primary inline-flex items-center gap-2 text-sm">
                                 Book Appointment
                             </a>
-                            <a href="{{ url('page/contact.html') }}"
+                            <a href="{{ url('contact.html') }}"
                                 class="btn-secondary inline-flex items-center gap-2 text-sm">
                                 Make an Inquiry
                             </a>

@@ -10,7 +10,7 @@
                         <h1>{!! $data->post_excerpt !!}</h1>
                         <p class="lead">{{ strip_tags($data->post_content) }}</p>
                         <div class="ctas"><a class="btn btn-primary" href="#start">Build your delivery team</a>
-                            <a class="btn btn-ghost" href="{{ geturl('faq') }}">Read the FAQ</a>
+                            <a class="btn btn-ghost" href="{{ route('page.pagedetail', ['parent' => $data->uri, 'uri' => 'faq']) }}">Read the FAQ</a>
                         </div>
                     </div>
                     @include('themes.default.common.aside')

@@ -11,7 +11,7 @@
                         <p class="lead">{{ strip_tags($data->content) }}</p>
                         <div class="ctas">
                             <a class="btn btn-primary" href="#start">Build your delivery team</a>
-                            <a class="btn btn-ghost" href="{{ geturl('how-we-work') }}">See how we work</a>
+                            <a class="btn btn-ghost" href="{{ route('page.pagedetail', ['parent' => $data->uri, 'uri' => 'how-we-work']) }}">See how we work</a>
                         </div>
                     </div>
                     @include('themes.default.common.aside')
@@ -205,7 +205,7 @@
             <section class="band sec" id="wn-{{ $posts[5]->uri }}">
                 <div class="wrap">
                     <div class="head-split">
-                        <h2>{{ $posts[5]->sub_title }}.</h2>
+                        <h2>{{ $posts[5]->sub_title }}</h2>
                         <p class="lead">{{ $posts[5]->post_excerpt }}</p>
                     </div>
                     <div class="vgrid">

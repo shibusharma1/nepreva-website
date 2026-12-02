@@ -28,8 +28,8 @@ Route::get('banners', 'FrontendControllers\FrontpageController@banners');
 
 // Normal Pages
 Route::get('product/{uri}', 'FrontendControllers\FrontpageController@product_detail')->name('page.product_detail');
-Route::get('{uri}.html', 'FrontendControllers\FrontpageController@pagedetail')->name('page.pagedetail');
-Route::get('page/{uri}.html', 'FrontendControllers\FrontpageController@posttype')->name('page.posttype');
+Route::get('{parent}/{uri}.html', 'FrontendControllers\FrontpageController@pagedetail')->name('page.pagedetail');
+Route::get('{uri}.html', 'FrontendControllers\FrontpageController@posttype')->name('page.posttype');
 
 Route::get('{parenturi}/{uri}.html', 'FrontendControllers\FrontpageController@pagedetail_child')->name('page.pagedetail_child');
 Route::get('{parenturi}/apply/{uri}.html', 'FrontendControllers\FrontpageController@apply');
@@ -40,8 +40,8 @@ Route::get('page/photogallery/{category_id}', 'FrontendControllers\FrontpageCont
 
 // Send Mail
 Route::post('page/contact/sendmail', 'FrontendControllers\FrontpageController@sendmail')->name('sendmail');
-Route::post('page/contact/build-your-delivery-team', 'FrontendControllers\FrontpageController@build_your_delivery_team')->name('build_your_delivery_team');
-Route::post('page/contact/contact-sendmail', 'FrontendControllers\FrontpageController@sendmail_contact')->name('sendmail_contact');
+Route::post('contact/build-your-delivery-team', 'FrontendControllers\FrontpageController@build_your_delivery_team')->name('build_your_delivery_team');
+Route::post('contact/contact-sendmail', 'FrontendControllers\FrontpageController@sendmail_contact')->name('sendmail_contact');
 Route::post('page/career/resume-sendmail', 'FrontendControllers\FrontpageController@sendmail_resume')->name('sendmail_resume');
 Route::post('page/order/sendorder', 'FrontendControllers\FrontpageController@sendorder')->name('sendorder');
 Route::post('page/career/sendresume', 'FrontendControllers\FrontpageController@sendresume')->name('sendresume');

@@ -9,5 +9,15 @@ class ContactModel extends Model
 {
     use HasFactory;
     protected $table = 'cl_inquiry';
-    protected $fillable=['full_name','email','number','subject','message','country'];
+    protected $fillable = [
+        'full_name',
+        'email',
+        'number',
+        'subject',
+        'message',
+        'country',
+        'company',
+        'svc',
+        'model',
+    ];
 }

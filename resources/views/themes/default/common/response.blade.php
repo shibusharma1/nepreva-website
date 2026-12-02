@@ -11,19 +11,21 @@
     </div>
 @endif
 
-@foreach($notificationTypes as $type)
-    @if(Session($type) === true)
-        @if(is_array(Session::get('message')))
-            @foreach(Session::get('message') as $item)
-                <script>
-                    toastr.{{ $type }}("{{ $item }}");
-                </script>
-            @endforeach
-        @else
+@php
+    $notificationTypes = ['success', 'error', 'info', 'warning'];
+@endphp
+
+@foreach ($notificationTypes as $type)
+    @if (Session::get($type) === true)
+        @php
+            $messages = Session::get('message');
+        @endphp
+
+        @foreach ((array) $messages as $item)
             <script>
-                toastr.{{ $type }}("{{ Session('message') }}");
+                toastr.{{ $type }}(@json($item));
             </script>
-        @endif
+        @endforeach
     @endif
 @endforeach
 

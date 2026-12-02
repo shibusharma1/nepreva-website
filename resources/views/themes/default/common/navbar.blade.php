@@ -22,7 +22,7 @@
                                 <div class="mm-left">
                                     <p class="mm-h">Start with your situation</p>
                                     @foreach ($services->take(2) as $service)
-                                        <a class="mm-card" href="{{ geturl($service->uri) }}">
+                                        <a class="mm-card" href="{{ route('page.pagedetail', ['parent' => 'services', 'uri' => $service->uri]) }}">
                                             <span class="mm-ic"><svg class="ico">
                                                     <use href="#i-building" />
                                                 </svg>
@@ -33,7 +33,7 @@
                                             </span>
                                         </a>
                                     @endforeach
-                                    <a class="mm-all" href="{{ url('page/' . posttype_url('services')) }}">View all services
+                                    <a class="mm-all" href="{{ url(posttype_url('services')) }}">View all services
                                         <svg class="ico">
                                             <use href="#i-arrow" />
                                         </svg>
@@ -43,7 +43,7 @@
                                     <p class="mm-h">Service lines</p>
                                     <div class="mm-list">
                                         @foreach ($services->skip(2) as $service)
-                                            <a class="mm-item" href="{{ geturl($service->uri) }}">
+                                            <a class="mm-item" href="{{ route('page.pagedetail', ['parent' => 'services', 'uri' => $service->uri]) }}">
                                                 <span class="mm-ic">
                                                     <svg class="ico">
                                                         <use href="#i-calc" />
@@ -64,7 +64,7 @@
                                         <b>Not sure where to start?</b>
                                         Tell us what you need and we’ll shape the right team.
                                     </span>
-                                    <a class="btn btn-sm" href="{{ url('page/' . posttype_url('build-your-delivery-team')) }}">Build your delivery team</a>
+                                    <a class="btn btn-sm" href="{{ url(posttype_url('build-your-delivery-team')) }}">Build your delivery team</a>
                                 </div>
                             </div>
                         </div>
@@ -73,7 +73,7 @@
                             <div class="mm-list">
                                 @foreach ($whynepreva as $item)
                                     <a class="mm-item"
-                                        href="{{ $loop->iteration <= 6 ? url('page/why-nepreva.html#wn-' . $item->uri) : geturl($item->uri) }}">
+                                        href="{{ $loop->iteration <= 6 ? url('why-nepreva.html#wn-' . $item->uri) :  route('page.pagedetail', ['parent' => 'why-nepreva', 'uri' => $item->uri]) }}">
                                         <span class="mm-ic">
                                             <svg class="ico">
                                                 <use href="#i-layers" />
@@ -91,14 +91,14 @@
                     </li>
                 @else
                     <li>
-                        <a class="nl" href="{{ url('page/' . posttype_url($row->uri)) }}">{{ $row->post_type }}</a>
+                        <a class="nl" href="{{ url(posttype_url($row->uri)) }}">{{ $row->post_type }}</a>
                     </li>
                 @endif
             @endforeach
         </ul>
-        <div class="hdr-cta"><a class="tl" href="{{ url('page/' . posttype_url('contact')) }}">Request a
+        <div class="hdr-cta"><a class="tl" href="{{ url(posttype_url('contact')) }}">Request a
                 proposal</a><a class="btn btn-primary btn-sm"
-                href="{{ url('page/' . posttype_url('build-your-delivery-team')) }}">Build
+                href="{{ url(posttype_url('build-your-delivery-team')) }}">Build
                 your
                 delivery team</a>
             <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"
@@ -110,13 +110,13 @@
     <nav class="mnav" id="mnav" aria-label="Mobile">
         <div class="wrap">
             @foreach ($navigations as $navmenu)
-                <a href="{{ url('page/' . posttype_url($navmenu->uri)) }}">{{ $navmenu->post_type }}</a>
+                <a href="{{ url(posttype_url($navmenu->uri)) }}">{{ $navmenu->post_type }}</a>
             @endforeach
 
-            <a href="{{ geturl('how-we-work') }}">How we work</a>
-            <a href="{{ url('page/' . posttype_url('career')) }}">Careers</a>
-            <a href="{{ url('page/' . posttype_url('contact')) }}">Contact</a>
-            <a class="btn btn-primary" href="{{ url('page/' . posttype_url('build-your-delivery-team')) }}"
+            <a href="{{ route('page.pagedetail', ['parent' => 'why-nepreva', 'uri' => 'how-we-work']) }}">How we work</a>
+            <a href="{{ url(posttype_url('career')) }}">Careers</a>
+            <a href="{{ url(posttype_url('contact')) }}">Contact</a>
+            <a class="btn btn-primary" href="{{ url(posttype_url('build-your-delivery-team')) }}"
                 style="color:#fff;border:0">Build your delivery team</a>
         </div>
     </nav>

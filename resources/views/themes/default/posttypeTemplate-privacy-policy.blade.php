@@ -11,7 +11,7 @@
                     <div class="in">
                         <h1>{{ $data->post_type }}</h1>
                         <p class="lead">
-                            {{ $data->caption }} 
+                            {{ strip_tags($data->caption) }} 
                         Last updated: [ {{ $data->updated_at }} ].
                     </p>
                     </div>

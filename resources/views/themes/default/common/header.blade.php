@@ -4,8 +4,19 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title><?php echo isset($page_title) ? $page_title : 'Nepreva | Global Finance &amp; Accounting Delivery Partner'; ?></title>
-    <meta name="description" content="<?php echo isset($page_desc) ? htmlspecialchars($page_desc, ENT_QUOTES, 'UTF-8') : 'Chartered Accountant-led accounting, audit support and finance delivery for international firms and businesses. Dedicated teams, partner governance, delivered from Nepal.'; ?>">
+    <title>
+        {{ !empty($data->post_title) || !empty($data->post_type)
+            ? ($data->post_title ?? $data->post_type) . ' | ' . config('app.name')
+            : 'Nepreva | Global Finance & Accounting Delivery Partner' }}
+    </title>
+    {{-- Dynamic SEO Description --}}
+    <meta name="description"
+        content="{{ $data->meta_description ?? 'Chartered Accountant-led accounting, audit support and finance delivery for international firms and businesses. Dedicated teams, partner governance, delivered from Nepal.' }}">
+
+    {{-- Dynamic SEO Keywords --}}
+    @if (!empty($data->meta_keyword))
+        <meta name="keywords" content="{{ $data->meta_keyword }}">
+    @endif
     @if (config('app.seo_indexing'))
         <meta name="robots" content="index, follow">
         <link rel="canonical" href="{{ rtrim(config('app.url'), '/') . '/' . ltrim(request()->path(), '/') }}">

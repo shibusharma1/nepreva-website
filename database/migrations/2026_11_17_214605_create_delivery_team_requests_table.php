@@ -18,7 +18,7 @@ class CreateDeliveryTeamRequestsTable extends Migration
             $table->string('country')->nullable();
             $table->string('role')->nullable();
 
-            $table->string('service')->nullable();
+            $table->string('services')->nullable();
             $table->string('volume')->nullable();
             $table->string('currency')->nullable();
             $table->string('destination')->nullable();

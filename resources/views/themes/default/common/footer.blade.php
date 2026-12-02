@@ -33,22 +33,22 @@
             <div>
                 <h4>Solutions</h4>
                 @foreach ($services->take(2) as $service)
-                    <a href="{{ geturl($service->uri) }}">{{ $service->post_title }}</a>
+                    <a href="{{ route('page.pagedetail', ['parent' => 'services', 'uri' => $service->uri]) }}">{{ $service->post_title }}</a>
                 @endforeach
-                <a href="{{ geturl('how-we-work') }}">How we work</a>
+                <a href="{{ route('page.pagedetail', ['parent' => 'why-nepreva', 'uri' => 'how-we-work']) }}">How we work</a>
             </div>
             <div>
                 <h4>Services</h4>
                 @foreach ($services->skip(2) as $service)
-                    <a href="{{ geturl($service->uri) }}">{{ $service->post_title }}</a>
+                    <a href="{{ route('page.pagedetail', ['parent' => 'services', 'uri' => $service->uri]) }}">{{ $service->post_title }}</a>
                 @endforeach
             </div>
             <div>
                 <h4>Company</h4>
                 @foreach ($navigations as $navmenu)
-                    <a href="{{ url('page/' . posttype_url($navmenu->uri)) }}">{{ $navmenu->post_type }}</a>
+                    <a href="{{ url(posttype_url($navmenu->uri)) }}">{{ $navmenu->post_type }}</a>
                 @endforeach
-                <a href="{{ geturl('faq') }}">FAQ</a>
+                <a href="{{ route('page.pagedetail', ['parent' => 'why-nepreva', 'uri' => 'faq']) }}">FAQ</a>
                 <p class="small" style="color:#A8B3D3;margin-top:14px">
                     <a href="mailto: {{ $setting->email_primary }}">{{ $setting->email_primary }}</a>
                     {{ $setting->address }}
@@ -62,9 +62,9 @@
                 <a href="https://cyberlink.com.np/" target="_blank"> Cyberlink Pvt. Ltd.</a>
             </span>
             <span>
-                <a href="{{ url('page/' . posttype_url('privacy-policy')) }}" style="display:inline">Privacy Policy</a>
+                <a href="{{ url(posttype_url('privacy-policy')) }}" style="display:inline">Privacy Policy</a>
                 &nbsp;&nbsp;
-                <a href="{{ url('page/' . posttype_url('terms-and-conditions')) }}" style="display:inline">Terms of
+                <a href="{{ url(posttype_url('terms-of-use')) }}" style="display:inline">Terms of
                     Use</a>
             </span>
         </div>
